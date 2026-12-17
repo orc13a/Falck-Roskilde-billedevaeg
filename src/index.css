@@ -1,0 +1,12 @@
+[data-rs-theme] {
+  --rs-font-family-body: 'Poppins', sans-serif;
+  --rs-font-family-headline: 'Poppins', sans-serif;
+  --rs-font-family-title: 'Poppins', sans-serif;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 1.5px;
+}
