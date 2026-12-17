@@ -10,12 +10,20 @@ import '@fontsource/poppins/700.css';
 
 import "reshaped/themes/slate/theme.css";
 import './index.css';
-import App from './App.jsx'
+
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import App from './App.jsx';
+import Pv from './Pages/Pv.jsx';
 
 createRoot(document.getElementById('root')).render(
     <StrictMode>
         <Reshaped theme="slate" defaultColorMode="light">
-            <App />
+            <BrowserRouter>
+                <Routes>
+                    <Route path="/" element={<App />} />
+                    <Route path="/pv" element={<Pv />} />
+                </Routes>
+            </BrowserRouter>
         </Reshaped>
     </StrictMode>,
 )

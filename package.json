@@ -13,6 +13,7 @@
     "@fontsource/poppins": "^5.3.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
     "reshaped": "^4.3.0"
   },
   "devDependencies": {

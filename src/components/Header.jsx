@@ -1,8 +1,11 @@
-import { Button, Container, Text, View, MenuItem } from "reshaped";
+import { useNavigate } from 'react-router-dom';
+import { Container, Text, View, MenuItem } from "reshaped";
 
 import '../css/Header.css';
 
-function Header() {
+function Header({isActive}) {
+    const navigate = useNavigate();
+
     return (
         <nav>
             <Container>
@@ -16,10 +19,10 @@ function Header() {
                         </Text>
                     </View>
                     <View className="button-container">
-                        <MenuItem color="primary">
+                        <MenuItem selected={isActive === 'personale-væg'} onClick={() => {navigate('/pv')}}>
                             Personale væg
                         </MenuItem>
-                        <MenuItem>
+                        <MenuItem selected={isActive === 'elevtarvle'} onClick={() => {navigate('/elevtarvle')}}>
                             Elevtarvle
                         </MenuItem>
                     </View>

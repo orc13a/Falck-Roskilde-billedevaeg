@@ -25,10 +25,11 @@ nav {
     gap: 25px;
 }
 
-.button-container > span {
-    cursor: pointer;
-    text-transform: uppercase;
+.button-container > button {
     font-weight: bold;
+    width: 200px;
+    justify-content: center;
+    display: flex;
+    text-transform: uppercase;
     letter-spacing: 1.5px;
-    user-select: none;
 }

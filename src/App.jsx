@@ -1,8 +1,11 @@
+import { useNavigate } from 'react-router-dom';
 import { Button, Card, Container, Text, View } from 'reshaped'
 import './css/App.css'
 import Header from './components/Header'
 
 function App() {
+    const navigate = useNavigate();
+
     return (
         <>
             <Header />
@@ -20,7 +23,12 @@ function App() {
                                     </Text>
                                 </div>
                             </div>
-                            <Button variant="solid" color="primary" fullWidth>
+                            <Button
+                                variant="solid"
+                                color="primary"
+                                fullWidth
+                                onClick={() => navigate('/pv')}
+                            >
                                 Fremkald billeder
                             </Button>
                         </Card>
@@ -37,7 +45,12 @@ function App() {
                                     </Text>
                                 </div>
                             </div>
-                            <Button variant="solid" color="primary" fullWidth>
+                            <Button
+                                variant="solid"
+                                color="primary"
+                                fullWidth
+                                onClick={() => navigate('/elevtarvle')}
+                            >
                                 Fremkald billeder
                             </Button>
                         </Card>
