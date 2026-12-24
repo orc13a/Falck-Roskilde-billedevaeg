@@ -12,6 +12,12 @@
     flex-direction: row;
 }
 
+.pv-header-button-container {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+}
+
 .pv-image-generator-grid {
     display: flex;
     flex-direction: row;
@@ -28,6 +34,59 @@
 
 .pv-image-generator-grid-item > div {
     flex: 1;
+}
+
+.pv-image-generator-grid-item > .pv-image-preview {
+    flex: none;
+    align-self: center;
+    width: 100%;
+    max-width: 433px;
+    aspect-ratio: 13 / 18;
+    overflow: hidden;
+}
+
+.pv-image-preview canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.pv-print {
+    display: none;
+}
+
+@page portraits {
+    size: A4 landscape;
+    margin: 0;
+}
+
+@media print {
+    body:has(> .pv-print) > :not(.pv-print) {
+        display: none !important;
+    }
+
+    .pv-print {
+        display: block;
+        page: portraits;
+    }
+
+    .pv-sheet {
+        display: flex;
+        padding: 15mm 0 0 15mm;
+        gap: 7mm;
+        break-inside: avoid;
+    }
+
+    .pv-sheet + .pv-sheet {
+        break-before: page;
+    }
+
+    .pv-sheet canvas {
+        flex: none;
+        width: 130mm;
+        height: 180mm;
+        outline: 0.2mm solid #bbb;
+    }
 }
 
 .pv-image-generator-grid-item .pv-image-generator-container {
@@ -51,4 +110,20 @@
 .pv-image-generator-form b, .pv-image-generator-switch-text {
     font-weight: 600;
     letter-spacing: 1.5px;
+}
+
+.pv-image-preview {
+    position: relative;
+}
+
+.pv-photo-drag {
+    position: absolute;
+    inset: 0 0 auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.pv-photo-drag:active {
+    cursor: grabbing;
 }
