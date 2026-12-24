@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { downloadPortraits, printPortraits } from "../portraitOutput";
-import { Alert, Button, Card, Container, Tabs, Text, View } from "reshaped";
+import { Alert, Button, Card, Container, Link, Tabs, Text, View } from "reshaped";
 import Header from "../components/Header";
 
 import '../css/Pv.css';
@@ -133,8 +133,16 @@ function Pv() {
                     <Container>
                         {mode === "pixum" && (
                             <Alert color="primary" icon={IconDownload}>
-                                <Text variant="featured-6" weight="medium">
-                                    Pak Pixum.zip ud, og upload JPG-filerne til Pixum.
+                                <Text variant="featured-6" weight="medium" className="pixum-info-text">
+                                    Gå ind på <Link href="https://www.pixum.dk/photo-prints/configurator">Pixum.dk</Link>, opload billederne efter du har fremkaldt dem her.<br/>
+                                    Vælg følgende indstillinger i toppen af siden på Pixum:
+                                    <br/>
+                                    <br/>
+                                    <li><b>FORMAT:</b> Klassisk format</li>
+                                    <li><b>STØRRELSE:</b> 13x18 cm</li>
+                                    <li><b>PAPIRVARIANT:</b> Glans</li>
+                                    <li><b>ANTAL:</b> 1</li>
+                                    <li><b>KANT:</b> Uden kant</li>
                                 </Text>
                             </Alert>
                         )}

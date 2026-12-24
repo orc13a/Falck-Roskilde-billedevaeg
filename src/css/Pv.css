@@ -18,6 +18,10 @@
     gap: 25px;
 }
 
+.pixum-info-text {
+    letter-spacing: 1px;
+}
+
 .pv-image-generator-grid {
     display: flex;
     flex-direction: row;
