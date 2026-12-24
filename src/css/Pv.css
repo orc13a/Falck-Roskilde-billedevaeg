@@ -1,0 +1,54 @@
+.pv-image-generator-main-container {
+    height: 100%;
+}
+
+.pv-image-generator-card {
+    height: 100%;
+}
+
+.pv-header-container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+.pv-image-generator-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 25px;
+    min-height: 600px;
+}
+
+.pv-image-generator-grid-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.pv-image-generator-grid-item > div {
+    flex: 1;
+}
+
+.pv-image-generator-grid-item .pv-image-generator-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.pv-image-generator-container .pv-image-generator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.pv-image-generator-form > div {
+    width: 50%;
+}
+
+.pv-image-generator-form b, .pv-image-generator-switch-text {
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
