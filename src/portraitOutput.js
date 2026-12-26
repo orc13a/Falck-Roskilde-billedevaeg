@@ -27,24 +27,3 @@ export async function downloadPortraits(portraits) {
     link.click();
     setTimeout(() => URL.revokeObjectURL(link.href), 60000);
 }
-
-// Kopiér to portrætter pr. ark, så formularerne bliver stående under udskrift.
-export function printPortraits(portraits) {
-    const print = document.createElement("div");
-    print.className = "pv-print";
-    for (let i = 0; i < portraits.length; i += 2) {
-        const sheet = document.createElement("div");
-        sheet.className = "pv-sheet";
-        for (const portrait of portraits.slice(i, i + 2)) {
-            const copy = document.createElement("canvas");
-            copy.width = portrait.width;
-            copy.height = portrait.height;
-            copy.getContext("2d").drawImage(portrait, 0, 0);
-            sheet.append(copy);
-        }
-        print.append(sheet);
-    }
-    document.body.append(print);
-    window.addEventListener("afterprint", () => print.remove(), { once: true });
-    window.print();
-}

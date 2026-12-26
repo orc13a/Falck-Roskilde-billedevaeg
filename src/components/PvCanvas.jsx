@@ -3,13 +3,12 @@ import { createPortal } from "react-dom";
 import { useEffect, useRef, useState } from "react";
 import placeholder from "../assets/noPicture.png";
 
-// Mål i canvas-pixels for 13 × 18 cm ved ca. 300 PPI. De nederste 400 px er reserveret til navnefeltet.
-const width = 1535;
-const height = 2126;
-const photoHeight = height - 400;
+// Mål ved ca. 300 PPI. Elevtavlen har kun én linje i navnefeltet.
+const staff = { width: 1535, height: 2126, photoHeight: 1726, label: "Personalebillede, 13 × 18 cm" };
+const student = { width: 827, height: 1063, photoHeight: 923, label: "Elevbillede, 7 × 9 cm" };
 const initialCrop = { zoom: 1, x: 0, y: 0 };
 
-function fitCrop(image, { zoom, x, y }) {
+function fitCrop({ width, photoHeight }, image, { zoom, x, y }) {
     // Ved 100 % zoom skal billedet dække både bredden og højden uden at ændre proportioner.
     const scale = Math.max(width / image.width, photoHeight / image.height) * zoom;
     // x og y måles fra midten. Halvdelen af overskuddet på hver akse kan bruges til at flytte billedet.
@@ -22,7 +21,7 @@ function fitCrop(image, { zoom, x, y }) {
     };
 }
 
-function adjustTemperature(ctx, temperature) {
+function adjustTemperature(ctx, temperature, { width, photoHeight }) {
     if (!temperature) return;
     // Læs kun fotofeltet, så farvejusteringen aldrig påvirker navnefeltet.
     const pixels = ctx.getImageData(0, 0, width, photoHeight);
@@ -40,23 +39,29 @@ function adjustTemperature(ctx, temperature) {
     ctx.putImageData(pixels, 0, 0);
 }
 
-function drawPortrait(canvas, image, name, detail, crop, temperature) {
+function drawPortrait(canvas, image, name, detail, crop, temperature, format) {
+    const { width, height, photoHeight } = format;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
     ctx.fillStyle = "#fff";
     ctx.fillRect(0, 0, width, height);
 
     if (image) {
-        const { scale, x, y } = fitCrop(image, crop);
+        const { scale, x, y } = fitCrop(format, image, crop);
         const w = image.width * scale;
         const h = image.height * scale;
         ctx.drawImage(image, (width - w) / 2 + x, (photoHeight - h) / 2 + y, w, h);
-        adjustTemperature(ctx, temperature);
+        adjustTemperature(ctx, temperature, format);
     }
 
     // Tegn navnefeltet oven på den del af portrættet, der eventuelt rager ned under fotofeltet.
     ctx.fillStyle = "#66172A";
-    ctx.fillRect(0, photoHeight, width, 400);
+    ctx.fillRect(0, photoHeight, width, height - photoHeight);
     ctx.fillStyle = "#fff";
+    if (format === student) {
+        ctx.font = "700 64px Poppins, sans-serif";
+        ctx.fillText(name, 40, photoHeight + 92, width - 80);
+        return;
+    }
     // Hold 100 px fri i hver side, og gør skriften mindre, hvis navnet er for langt.
     const maxWidth = width - 200;
     ctx.font = "700 120px Poppins, sans-serif";
@@ -67,7 +72,9 @@ function drawPortrait(canvas, image, name, detail, crop, temperature) {
     ctx.fillText(detail, 100, photoHeight + 320, maxWidth);
 }
 
-export default function PvCanvas({ controls, file, name, filePrefix, detail, onError }) {
+export default function PvCanvas({ isStudent = false, controls, file, name, filePrefix, detail, onError }) {
+    const format = isStudent ? student : staff;
+    const { width, height, photoHeight } = format;
     const canvas = useRef(null);
     const drag = useRef(null);
     const [crop, setCrop] = useState(initialCrop);
@@ -115,8 +122,8 @@ export default function PvCanvas({ controls, file, name, filePrefix, detail, onE
 
     // Tegn hele portrættet igen, når billedet, teksten eller indstillingerne ændres.
     useEffect(() => {
-        drawPortrait(canvas.current, image, name.trim() || "Navn", detail, crop, temperature);
-    }, [image, name, detail, crop, temperature, fontsReady]);
+        drawPortrait(canvas.current, image, name.trim() || "Navn", detail, crop, temperature, format);
+    }, [image, name, detail, crop, temperature, fontsReady, format]);
 
     function startDrag(event) {
         if (!event.isPrimary || event.button !== 0) return;
@@ -134,23 +141,23 @@ export default function PvCanvas({ controls, file, name, filePrefix, detail, onE
         const dy = (event.clientY - last.y) * photoHeight / rect.height;
         last.x = event.clientX;
         last.y = event.clientY;
-        setCrop(prev => fitCrop(image, { zoom: prev.zoom, x: prev.x + dx, y: prev.y + dy }));
+        setCrop(prev => fitCrop(format, image, { zoom: prev.zoom, x: prev.x + dx, y: prev.y + dy }));
     }
 
     function changeZoom({ value }) {
         const zoom = value / 100;
         // Bevar motivet i midten, medmindre billedkanten sætter grænsen.
         const ratio = zoom / crop.zoom;
-        setCrop(fitCrop(image, { zoom, x: crop.x * ratio, y: crop.y * ratio }));
+        setCrop(fitCrop(format, image, { zoom, x: crop.x * ratio, y: crop.y * ratio }));
     }
 
 
     return (
         <>
-            <div className="pv-image-preview">
-                <canvas ref={canvas} data-ready={editable} data-name={name.trim()} data-prefix={filePrefix} width={width} height={height} aria-label="Forhåndsvisning af personalebillede, 13 × 18 cm" />
+            <div className={isStudent ? "et-image-preview" : "pv-image-preview"}>
+                <canvas ref={canvas} data-ready={editable} data-name={name.trim()} data-prefix={filePrefix} width={width} height={height} aria-label={format.label} />
                 {editable && (
-                    <div className="pv-photo-drag" style={{ height: photoHeight / height * 100 + "%" }}
+                    <div className={isStudent ? "et-photo-drag" : "pv-photo-drag"} style={{ height: photoHeight / height * 100 + "%" }}
                         onPointerDown={startDrag} onPointerMove={movePhoto}
                         onLostPointerCapture={() => { drag.current = null; }} />
                 )}

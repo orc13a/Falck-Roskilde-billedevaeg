@@ -1,0 +1,94 @@
+.et-image-generator-main-container {
+    height: 100%;
+}
+
+.et-image-generator-card {
+    height: 100%;
+}
+
+.et-header-container {
+    display: flex;
+    justify-content: space-between;
+    flex-direction: row;
+}
+
+.et-header-button-container {
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    justify-content: right;
+    width: 100%;
+}
+
+
+.et-image-generator-grid {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 25px;
+    min-height: 600px;
+}
+
+.et-image-generator-grid-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.et-image-generator-grid-item > div {
+    flex: 1;
+}
+
+.et-image-generator-grid-item > .et-image-preview {
+    flex: none;
+    align-self: center;
+    width: 100%;
+    max-width: 467px;
+    aspect-ratio: 7 / 9;
+    overflow: hidden;
+}
+
+.et-image-preview canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.et-image-generator-grid-item .et-image-generator-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.et-image-generator-container .et-image-generator-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.et-image-generator-form > div {
+    width: 50%;
+}
+
+.et-image-generator-form b, .et-image-generator-switch-text {
+    font-weight: 600;
+    letter-spacing: 1.5px;
+}
+
+.et-image-preview {
+    position: relative;
+}
+
+.et-photo-drag {
+    position: absolute;
+    inset: 0 0 auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.et-photo-drag:active {
+    cursor: grabbing;
+}

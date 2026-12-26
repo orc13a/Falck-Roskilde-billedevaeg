@@ -49,7 +49,7 @@ function App() {
                                 variant="solid"
                                 color="primary"
                                 fullWidth
-                                onClick={() => navigate('/elevtarvle')}
+                                onClick={() => navigate('/et')}
                             >
                                 Fremkald billeder
                             </Button>

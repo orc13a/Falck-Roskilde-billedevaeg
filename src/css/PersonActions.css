@@ -1,0 +1,18 @@
+main .person-actions {
+    position: fixed;
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    z-index: 10;
+}
+
+.person-actions button {
+    min-width: 48px;
+    min-height: 48px;
+    box-shadow: 0 3px 12px rgb(0 0 0 / 18%);
+}
+
+@media print {
+    main .person-actions {
+        display: none;
+    }
+}

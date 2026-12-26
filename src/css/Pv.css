@@ -55,44 +55,6 @@
     height: 100%;
 }
 
-.pv-print {
-    display: none;
-}
-
-@page portraits {
-    size: A4 landscape;
-    margin: 0;
-}
-
-@media print {
-    body:has(> .pv-print) > :not(.pv-print) {
-        display: none !important;
-    }
-
-    .pv-print {
-        display: block;
-        page: portraits;
-    }
-
-    .pv-sheet {
-        display: flex;
-        padding: 15mm 0 0 15mm;
-        gap: 7mm;
-        break-inside: avoid;
-    }
-
-    .pv-sheet + .pv-sheet {
-        break-before: page;
-    }
-
-    .pv-sheet canvas {
-        flex: none;
-        width: 130mm;
-        height: 180mm;
-        outline: 0.2mm solid #bbb;
-    }
-}
-
 .pv-image-generator-grid-item .pv-image-generator-container {
     display: flex;
     flex-direction: column;

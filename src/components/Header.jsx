@@ -22,7 +22,7 @@ function Header({isActive}) {
                         <MenuItem selected={isActive === 'personale-væg'} onClick={() => {navigate('/pv')}}>
                             Personale væg
                         </MenuItem>
-                        <MenuItem selected={isActive === 'elevtarvle'} onClick={() => {navigate('/elevtarvle')}}>
+                        <MenuItem selected={isActive === 'elevtarvle'} onClick={() => {navigate('/et')}}>
                             Elevtarvle
                         </MenuItem>
                     </View>

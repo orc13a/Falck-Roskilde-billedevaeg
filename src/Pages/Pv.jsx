@@ -1,11 +1,14 @@
 import { useRef, useState } from "react";
-import { downloadPortraits, printPortraits } from "../portraitOutput";
+import { downloadPortraits } from "../portraitOutput";
 import { Alert, Button, Card, Container, Link, Tabs, Text, View } from "reshaped";
+import { downloadPortraitPdf } from "../portraitPdf";
+import RemovePersonButton from "../components/RemovePersonButton";
+import PersonActions from "../components/PersonActions";
 import Header from "../components/Header";
 
 import '../css/Pv.css';
 import PvImageGenerator from "../components/PvImageGenerator";
-import { IconAlertTriangle, IconPlus, IconPrinter, IconDownload, IconTrash } from "@tabler/icons-react";
+import { IconAlertTriangle, IconPlus, IconPrinter, IconDownload } from "@tabler/icons-react";
 
 function Pv() {
     // Et fast id bevarer de andre personers billeder og felter, når et kort fjernes.
@@ -55,7 +58,7 @@ function Pv() {
         setMessage("");
         try {
             if (mode === "print") {
-                printPortraits(portraits);
+                await downloadPortraitPdf(portraits, "staff");
             } else {
                 await downloadPortraits(portraits);
             }
@@ -119,7 +122,7 @@ function Pv() {
                                                     disabled={busy}
                                                     icon={mode === "print" ? <IconPrinter size={16} /> : <IconDownload size={16} />}
                                                 >
-                                                    Fremkald billeder
+                                                    {mode === "print" ? "Hent PDF til print" : "Fremkald billeder"}
                                                 </Button>
                                             </div>
                                         </div>
@@ -160,14 +163,10 @@ function Pv() {
                                     <View direction="row" align="center" justify="space-between" padding={4}>
                                         <Text variant="featured-3">Person {index + 1}</Text>
                                         {people.length > 1 && (
-                                            <Button variant="ghost" color="critical" icon={<IconTrash size={16} />} onClick={() => {
-                                                if (window.confirm(`Fjern person ${index + 1} og billedet?`)) {
-                                                    setPeople(current => current.filter(person => person !== id));
-                                                    setMessage("");
-                                                }
-                                            }}>
-                                                Fjern person
-                                            </Button>
+                                            <RemovePersonButton number={index + 1} onRemove={() => {
+                                                setPeople(current => current.filter(person => person !== id));
+                                                setMessage("");
+                                            }} />
                                         )}
                                     </View>
                                     <PvImageGenerator showErrors={checkedPeople.includes(id)} />
@@ -176,6 +175,7 @@ function Pv() {
                         </div>
                     </Container>
                 </div>
+                <PersonActions onAdd={addPerson} />
             </main>
         </>
     );
