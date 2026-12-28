@@ -5,7 +5,8 @@ import placeholder from "../assets/noPicture.png";
 
 // Mål ved ca. 300 PPI. Elevtavlen har kun én linje i navnefeltet.
 const staff = { width: 1535, height: 2126, photoHeight: 1726, label: "Personalebillede, 13 × 18 cm" };
-const student = { width: 827, height: 1063, photoHeight: 923, label: "Elevbillede, 7 × 9 cm" };
+// Navnefeltet er øget fra 140 til 199 px (+5 mm ved 300 PPI).
+const student = { width: 827, height: 1063, photoHeight: 864, label: "Elevbillede, 7 × 9 cm" };
 const initialCrop = { zoom: 1, x: 0, y: 0 };
 
 function fitCrop({ width, photoHeight }, image, { zoom, x, y }) {
@@ -39,6 +40,27 @@ function adjustTemperature(ctx, temperature, { width, photoHeight }) {
     ctx.putImageData(pixels, 0, 0);
 }
 
+let printPlaceholder;
+
+function getPrintPlaceholder(photo) {
+    if (printPlaceholder) return printPlaceholder;
+    const surface = document.createElement("canvas");
+    surface.width = photo.width;
+    surface.height = photo.height;
+    const ctx = surface.getContext("2d");
+    ctx.drawImage(photo, 0, 0);
+    const pixels = ctx.getImageData(0, 0, surface.width, surface.height);
+    const { data } = pixels;
+    // Originalens streger er grå (#e1e1e1). Bevar de bløde kanter mod hvid.
+    for (let i = 0; i < data.length; i += 4) {
+        const gray = Math.max(0, (data[i] - 225) * 255 / 30);
+        data[i] = data[i + 1] = data[i + 2] = gray;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    printPlaceholder = surface;
+    return surface;
+}
+
 function drawPortrait(canvas, image, name, detail, crop, temperature, format) {
     const { width, height, photoHeight } = format;
     const ctx = canvas.getContext("2d", { willReadFrequently: true });
@@ -49,7 +71,10 @@ function drawPortrait(canvas, image, name, detail, crop, temperature, format) {
         const { scale, x, y } = fitCrop(format, image, crop);
         const w = image.width * scale;
         const h = image.height * scale;
+        ctx.save();
+        if (image === printPlaceholder) ctx.globalAlpha = 0.45;
         ctx.drawImage(image, (width - w) / 2 + x, (photoHeight - h) / 2 + y, w, h);
+        ctx.restore();
         adjustTemperature(ctx, temperature, format);
     }
 
@@ -59,7 +84,10 @@ function drawPortrait(canvas, image, name, detail, crop, temperature, format) {
     ctx.fillStyle = "#fff";
     if (format === student) {
         ctx.font = "700 64px Poppins, sans-serif";
-        ctx.fillText(name, 40, photoHeight + 92, width - 80);
+        const { actualBoundingBoxAscent, actualBoundingBoxDescent } = ctx.measureText(name);
+        const centerY = (photoHeight + height) / 2;
+        const baseline = centerY + (actualBoundingBoxAscent - actualBoundingBoxDescent) / 2;
+        ctx.fillText(name, 40, baseline, width - 80);
         return;
     }
     // Hold 100 px fri i hver side, og gør skriften mindre, hvis navnet er for langt.
@@ -98,7 +126,7 @@ export default function PvCanvas({ isStudent = false, controls, file, name, file
         photo.onload = () => {
             drag.current = null;
             resetPhoto();
-            setLoaded({ file, photo });
+            setLoaded({ file, photo: file ? photo : getPrintPlaceholder(photo) });
         };
         photo.onerror = () => {
             setLoaded(null);
